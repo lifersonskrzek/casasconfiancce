@@ -1,37 +1,36 @@
 <!-- ÁREA DE ATUAÇÃO -->
-<section id="area-atuacao" style="display: flex; flex-direction: column; gap: 24px; padding: 40px 20px; background: #F8F8F8;">
+<section id="area-atuacao" style="display: flex; flex-direction: column; gap: 24px; padding: 60px 20px; background: #F8F8F8;">
   <div style="max-width: 1200px; margin: 0 auto; width: 100%; display: flex; flex-direction: column; gap: 24px;">
   <div style="text-align: center; margin-bottom: 40px;">
-    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 700; color: #2D5016; margin-bottom: 16px;">Áreas de Atuação</h2>
-    <p style="font-size: 13px; color: #666666;">Atendemos com excelência todas as regiões do RS e de SC.</p>
+    <h2 class="titulo-secao" style="font-family: 'Montserrat', sans-serif; font-weight: 700; color: #2D5016; margin-bottom: 8px;">Áreas de Atuação</h2>
+    <p style="font-size: 16px; line-height: 1.6; color: #666666;">Atendemos com excelência todas as regiões do RS e de SC.</p>
   </div>
-  <div style="max-width: 1100px;  width: 100%;">
-    <div style="background: #FFFFFF; border-radius: 8px; box-shadow: 0 4px 12px rgba(69, 67, 77, 0.15); overflow: hidden;">
-      <!-- Abas -->
-      <div style="display: flex; border-bottom: 1px solid #E8E8E8;">
-        <div id="tab-rs" style="flex: 1; padding: 16px 20px; background: #FFFFFF; border-bottom: 3px solid #FF914D; font-size: 14px; font-weight: 700; color: #2D5016; cursor: pointer; font-family: 'Montserrat', sans-serif;">Rio Grande do Sul</div>
-        <div id="tab-sc" style="flex: 1; padding: 16px 20px; background: #F8F8F8; border-bottom: 3px solid transparent; font-size: 14px; font-weight: 700; color: #999999; cursor: pointer; font-family: 'Montserrat', sans-serif;">Santa Catarina</div>
-      </div>
+  <div id="area-conjunto" class="area-conjunto" style="max-width: 1100px; width: 100%;">
+    <div style="display: flex; gap: 8px;">
+      <div id="tab-rs" class="aba-area is-active" role="tab" style="flex: 0 0 auto; white-space: nowrap; padding: 14px 20px; text-align: center; font-size: 15px; font-weight: 700; font-family: 'Montserrat', sans-serif; border-radius: 10px 10px 0 0; cursor: pointer;">Rio Grande do Sul</div>
+      <div id="tab-sc" class="aba-area" role="tab" style="flex: 0 0 auto; white-space: nowrap; padding: 14px 20px; text-align: center; font-size: 15px; font-weight: 700; font-family: 'Montserrat', sans-serif; border-radius: 10px 10px 0 0; cursor: pointer;">Santa Catarina</div>
+    </div>
+    <div class="area-quadro" style="background: #FFFFFF; overflow: hidden;">
       <!-- Conteúdo RS -->
-      <div id="content-rs" style="padding: 28px 24px;">
-        <p style="font-size: 13px; color: #666666; margin-bottom: 16px; line-height: 1.6;">Atendemos de forma personalizada e ágil <strong>todas as cidades, municípios e distritos</strong> do Rio Grande do Sul com profissionalismo e qualidade.</p>
-        <p style="font-size: 12px; color: #666666; margin-bottom: 16px; line-height: 1.6;">No campo abaixo, digite onde você mora e nos chame no WhatsApp!</p>
+      <div id="content-rs" style="padding: 32px 28px;">
+        <p style="font-size: 15px; color: #45434D; margin-bottom: 16px; line-height: 1.6;">Atendemos de forma ágil <strong>todas as cidades, municípios e distritos</strong> do Rio Grande do Sul, com profissionalismo e qualidade.</p>
+        <p class="area-dica" style="font-size: 13px; color: #45434D; margin-bottom: 16px; line-height: 1.6; border-radius: 0; padding: 10px 14px;">No campo abaixo, digite onde você mora e nos chame no WhatsApp!</p>
         <div id="input-container-rs" style="padding-top: 16px; display: flex; gap: 8px; align-items: stretch;">
-          <input type="text" id="city-search-rs" placeholder="Sua cidade?" style="flex: 1; padding: 10px 12px; border: 1px solid #E8E8E8; border-radius: 6px; font-size: 13px; font-family: 'Montserrat', sans-serif; background: #FAFAFA; color: #333333; box-sizing: border-box;">
+          <input type="text" id="city-search-rs" class="campo-area" placeholder="Sua cidade?" style="flex: 1; padding: 12px 14px; border: 2px solid #E0E0E0; border-radius: 8px; font-size: 16px; font-family: 'Montserrat', sans-serif; background: #FAFAFA; color: #333333; box-sizing: border-box;">
           <button id="clear-rs" style="width: 44px; height: 44px; padding: 0; background: #FAFAFA; border: 1px solid #E8E8E8; border-radius: 6px; cursor: pointer; font-size: 16px; color: #999999; display: none; flex-shrink: 0;" title="Limpar">✕</button>
-          <a id="whatsapp-rs" href="#" style="padding: 10px 16px; background: #FF914D; color: white; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 12px; display: none; text-align: center; box-sizing: border-box; white-space: nowrap;">WhatsApp</a>
+          <a id="whatsapp-rs" href="#" class="btn-whatsapp-area" style="padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 14px; display: none; text-align: center; box-sizing: border-box; white-space: nowrap;">WhatsApp</a>
           <div id="city-list-rs" style="position: fixed; margin-top: 4px; max-height: 200px; overflow-y: auto; display: none; background: #FFFFFF; border: 1px solid #E8E8E8; border-radius: 4px; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.1); min-width: 300px;"></div>
         </div>
 
       </div>
       <!-- Conteúdo SC -->
-      <div id="content-sc" style="padding: 28px 24px; display: none;">
-        <p style="font-size: 13px; color: #666666; margin-bottom: 16px; line-height: 1.6;">Levamos casas de madeira nobre para <strong>todas as cidades, municípios e distritos</strong> de Santa Catarina com agilidade.</p>
-        <p style="font-size: 12px; color: #666666; margin-bottom: 16px; line-height: 1.6;">No campo abaixo, digite onde você mora e nos chame no WhatsApp!</p>
+      <div id="content-sc" style="padding: 32px 28px; display: none;">
+        <p style="font-size: 15px; color: #45434D; margin-bottom: 16px; line-height: 1.6;">Levamos casas de madeira nobre para <strong>todas as cidades, municípios e distritos</strong> de Santa Catarina com agilidade e qualidade.</p>
+        <p class="area-dica" style="font-size: 13px; color: #45434D; margin-bottom: 16px; line-height: 1.6; border-radius: 0; padding: 10px 14px;">No campo abaixo, digite onde você mora e nos chame no WhatsApp!</p>
         <div id="input-container-sc" style="padding-top: 16px; display: flex; gap: 8px; align-items: stretch;">
-          <input type="text" id="city-search-sc" placeholder="Sua cidade?" style="flex: 1; padding: 10px 12px; border: 1px solid #E8E8E8; border-radius: 6px; font-size: 13px; font-family: 'Montserrat', sans-serif; background: #FAFAFA; color: #333333; box-sizing: border-box;">
+          <input type="text" id="city-search-sc" class="campo-area" placeholder="Sua cidade?" style="flex: 1; padding: 12px 14px; border: 2px solid #E0E0E0; border-radius: 8px; font-size: 16px; font-family: 'Montserrat', sans-serif; background: #FAFAFA; color: #333333; box-sizing: border-box;">
           <button id="clear-sc" style="width: 44px; height: 44px; padding: 0; background: #FAFAFA; border: 1px solid #E8E8E8; border-radius: 6px; cursor: pointer; font-size: 16px; color: #999999; display: none; flex-shrink: 0;" title="Limpar">✕</button>
-          <a id="whatsapp-sc" href="#" style="padding: 10px 16px; background: #FF914D; color: white; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 12px; display: none; text-align: center; box-sizing: border-box; white-space: nowrap;">WhatsApp</a>
+          <a id="whatsapp-sc" href="#" class="btn-whatsapp-area" style="padding: 10px 16px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 14px; display: none; text-align: center; box-sizing: border-box; white-space: nowrap;">WhatsApp</a>
           <div id="city-list-sc" style="position: fixed; margin-top: 4px; max-height: 200px; overflow-y: auto; display: none; background: #FFFFFF; border: 1px solid #E8E8E8; border-radius: 4px; z-index: 1000; box-shadow: 0 4px 12px rgba(0,0,0,0.1); min-width: 300px;"></div>
         </div>
       </div>
@@ -156,7 +155,7 @@ function initCityAutocomplete(state) {
     }
 
     dropdown.innerHTML = filtered.map((city, idx) =>
-      `<div style="padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #F0F0F0; font-size: 13px; color: #333; font-family: 'Montserrat', sans-serif; transition: background 0.2s; white-space: nowrap;" class="city-option" data-index="${idx}" data-city="${city}">${city}</div>`
+      `<div style="padding: 10px 12px; cursor: pointer; border-bottom: 1px solid #F0F0F0; font-size: 15px; color: #333; font-family: 'Montserrat', sans-serif; transition: background 0.2s; white-space: nowrap;" class="city-option" data-index="${idx}" data-city="${city}">${city}</div>`
     ).join('');
 
     updateDropdownPosition();
@@ -273,38 +272,29 @@ function initCityAutocomplete(state) {
 }
 
 function initServiceTabs() {
+  const conjunto = document.getElementById('area-conjunto');
   const tabRs = document.getElementById('tab-rs');
   const tabSc = document.getElementById('tab-sc');
   const contentRs = document.getElementById('content-rs');
   const contentSc = document.getElementById('content-sc');
 
-  if (!tabRs || !tabSc) return;
+  if (!conjunto || !tabRs || !tabSc) return;
 
-  tabRs.addEventListener('click', () => {
-    resetTab('sc');
-    resetTab('rs');
-    contentRs.style.display = 'block';
-    contentSc.style.display = 'none';
-    tabRs.style.background = '#FFFFFF';
-    tabRs.style.color = '#2D5016';
-    tabRs.style.borderBottomColor = '#FF914D';
-    tabSc.style.background = '#F8F8F8';
-    tabSc.style.color = '#999999';
-    tabSc.style.borderBottomColor = 'transparent';
-  });
-
-  tabSc.addEventListener('click', () => {
+  function selecionar(estado) {
+    const isSc = estado === 'sc';
     resetTab('rs');
     resetTab('sc');
-    contentRs.style.display = 'none';
-    contentSc.style.display = 'block';
-    tabSc.style.background = '#FFFFFF';
-    tabSc.style.color = '#2D5016';
-    tabSc.style.borderBottomColor = '#FF914D';
-    tabRs.style.background = '#F8F8F8';
-    tabRs.style.color = '#999999';
-    tabRs.style.borderBottomColor = 'transparent';
-  });
+    contentRs.style.display = isSc ? 'none' : 'block';
+    contentSc.style.display = isSc ? 'block' : 'none';
+    tabRs.classList.toggle('is-active', !isSc);
+    tabSc.classList.toggle('is-active', isSc);
+    tabRs.setAttribute('aria-selected', String(!isSc));
+    tabSc.setAttribute('aria-selected', String(isSc));
+    conjunto.classList.toggle('is-sc', isSc);
+  }
+
+  tabRs.addEventListener('click', () => selecionar('rs'));
+  tabSc.addEventListener('click', () => selecionar('sc'));
 }
 
 function showWhatsAppButton(state, city, stateLabel) {

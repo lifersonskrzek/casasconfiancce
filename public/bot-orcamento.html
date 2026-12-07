@@ -86,6 +86,7 @@
       }
       .close-btn:hover {
         background: rgba(255, 255, 255, 0.5);
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
       }
       .modal-content {
         padding: 30px 20px;
@@ -275,6 +276,7 @@
       }
       .btn-secondary:hover {
         background: #1f3d10;
+        box-shadow: 0 0 0 2px rgba(31, 61, 16, 0.25);
       }
       .btn-primary {
         flex: 1;
@@ -291,8 +293,8 @@
       }
       .btn-primary:hover {
         background: #e67e3c;
-        transform: translateY(-2px);
-        box-shadow: 0 5px 15px rgba(255, 145, 77, 0.3);
+        transform: translateY(-3px);
+        box-shadow: 0 0 0 2px rgba(230, 126, 60, 0.35), 0 5px 15px rgba(255, 145, 77, 0.3);
       }
       .progress-bar {
         width: 100%;
@@ -357,14 +359,24 @@
       }
     </style>
     <style>
-      html.embed, html.embed body { background: transparent; }
-      html.embed body { display: block; padding: 0; min-height: 0; }
-      html.embed .modal-overlay { position: static; width: auto; height: 100vh; padding: 0; background: none; display: block; z-index: auto; }
-      html.embed .modal-container { max-width: none; max-height: none; height: 100vh; border-radius: 0; box-shadow: none; }
+      html.embed, html.embed body { background: transparent; height: 100%; }
+      html.embed body { display: block; padding: 0; min-height: 0; overflow-y: auto; }
+      html.embed .modal-overlay { position: static; width: auto; height: auto; padding: 0; background: none; display: block; z-index: auto; }
+      html.embed .modal-container { max-width: none; max-height: none; height: auto; border-radius: 0; box-shadow: none; overflow: visible; }
     </style>
     <script>
       if (new URLSearchParams(location.search).get('embed') === '1') {
         document.documentElement.classList.add('embed');
+        // Informa a página que embala o formulário a altura real do conteúdo, para o quadro não ter espaço sobrando.
+        document.addEventListener('DOMContentLoaded', function () {
+          var box = document.querySelector('.modal-container');
+          if (!box || window.parent === window || !window.ResizeObserver) return;
+          var enviarAltura = function () {
+            window.parent.postMessage({ type: 'bot-size', height: box.offsetHeight }, location.origin);
+          };
+          new ResizeObserver(enviarAltura).observe(box);
+          enviarAltura();
+        });
         document.addEventListener('keydown', function (e) {
           if (e.key === 'Escape' && window.parent !== window) {
             window.parent.postMessage({ type: 'bot-close' }, location.origin);
