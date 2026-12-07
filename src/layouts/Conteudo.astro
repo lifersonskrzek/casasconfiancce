@@ -1,0 +1,158 @@
+---
+import Header from '../components/Header.astro';
+import MobileMenu from '../components/MobileMenu.astro';
+import Footer from '../components/Footer.astro';
+import ScrollToTop from '../components/ScrollToTop.astro';
+import BotModal from '../components/BotModal.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  crumb: string;
+  kind?: 'article' | 'page' | 'blog';
+  image?: string;
+}
+const { title, description, path, crumb, kind = 'page', image = '/assets/images/brand/og-image.png' } = Astro.props;
+const site = 'https://casasconfiancce.com.br';
+const url = site + path;
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Confiancce', item: site },
+    ...(path !== '/blog' && kind === 'article' ? [{ '@type': 'ListItem', position: 2, name: 'Blog', item: site + '/blog' }] : []),
+    { '@type': 'ListItem', position: kind === 'article' ? 3 : 2, name: crumb, item: url },
+  ],
+};
+const webpage = {
+  '@context': 'https://schema.org',
+  '@type': kind === 'article' ? 'Article' : 'WebPage',
+  ...(kind === 'article' ? { headline: title.replace(/ \| Confiancce$/, '') } : { name: title }),
+  description,
+  url,
+  image: site + image,
+  inLanguage: 'pt-BR',
+  publisher: { '@type': 'Organization', name: 'Confiancce', url: site, logo: { '@type': 'ImageObject', url: site + '/assets/images/brand/logo-confiancce-vazado-full.png' } },
+};
+---
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/images/brand/logo-confiancce-vazado-full.png">
+<meta property="og:type" content={kind === 'article' ? 'article' : 'website'}>
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:image" content={site + image}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="z1i0KTrDCyUppyxUA7mnSRyVrcr1W4CZo-dFsgpQOaU" />
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/conteudo.css">
+<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-5ZQ6SJ0545"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-5ZQ6SJ0545');
+</script>
+<script is:inline>
+  document.addEventListener('click', function (e) {
+    try {
+      var a = e.target.closest && e.target.closest('a[href]');
+      if (!a || typeof gtag !== 'function') return;
+      var href = a.getAttribute('href') || '';
+      if (/wa\.me|api\.whatsapp\.com/.test(href)) {
+        gtag('event', 'click_whatsapp', { local: a.id || 'link_whatsapp', transport_type: 'beacon' });
+      } else if (href.indexOf('bot-orcamento') !== -1) {
+        var m = href.match(/modelo=([^&]+)/);
+        gtag('event', 'click_orcamento', { local: a.id || (m ? 'card_modelo' : 'botao_orcamento'), modelo: m ? decodeURIComponent(m[1]) : '', transport_type: 'beacon' });
+      }
+    } catch (err) {}
+  }, true);
+</script>
+<script type="application/ld+json" set:html={JSON.stringify(breadcrumb)}></script>
+<script type="application/ld+json" set:html={JSON.stringify(webpage)}></script>
+</head>
+<body>
+  <div class="site-root">
+    <Header />
+    <MobileMenu />
+    <main class={kind === 'article' ? 'cf cf-article' : 'cf'}>
+      <slot />
+    </main>
+    <Footer />
+    <ScrollToTop />
+    <BotModal />
+  </div>
+  <script is:inline>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.faq details'));
+
+  function closeCard(card) {
+    var c = card.querySelector('.faq-content');
+    if (!c || !card.open) return;
+    card.dataset.faqAnimating = 'true';
+    if (reduce.matches) {
+      card.open = false; c.style.height = '0px'; c.style.opacity = '0';
+      card.dataset.faqAnimating = 'false';
+      return;
+    }
+    c.style.height = c.scrollHeight + 'px';
+    c.style.opacity = '1';
+    requestAnimationFrame(function () { c.style.height = '0px'; c.style.opacity = '0'; });
+    var done = function (e) {
+      if (e.propertyName !== 'height') return;
+      c.removeEventListener('transitionend', done);
+      card.open = false;
+      card.dataset.faqAnimating = 'false';
+    };
+    c.addEventListener('transitionend', done);
+  }
+
+  function openCard(card) {
+    var c = card.querySelector('.faq-content');
+    if (!c || card.open) return;
+    card.open = true;
+    card.dataset.faqAnimating = 'true';
+    c.style.height = '0px'; c.style.opacity = '0';
+    if (reduce.matches) {
+      c.style.height = 'auto'; c.style.opacity = '1';
+      card.dataset.faqAnimating = 'false';
+      return;
+    }
+    requestAnimationFrame(function () { c.style.height = c.scrollHeight + 'px'; c.style.opacity = '1'; });
+    var done = function (e) {
+      if (e.propertyName !== 'height') return;
+      c.removeEventListener('transitionend', done);
+      c.style.height = 'auto';
+      card.dataset.faqAnimating = 'false';
+    };
+    c.addEventListener('transitionend', done);
+  }
+
+  cards.forEach(function (card) {
+    var c = card.querySelector('.faq-content');
+    var s = card.querySelector('summary');
+    if (!c || !s) return;
+    card.dataset.faqEnhanced = 'true';
+    if (card.open) { c.style.height = 'auto'; c.style.opacity = '1'; }
+    s.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (card.dataset.faqAnimating === 'true') return;
+      if (card.open) closeCard(card); else openCard(card);
+    });
+  });
+})();
+</script>
+</body>
+</html>

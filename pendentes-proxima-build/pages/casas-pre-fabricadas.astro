@@ -1,0 +1,14 @@
+---
+import Conteudo from '../layouts/Conteudo.astro';
+import html from '../content-html/casas-pre-fabricadas.html?raw';
+---
+<Conteudo
+  title="Casas Pré-Fabricadas de Madeira: Modelos e Preços | Confiancce"
+  description="Veja 10 modelos de casas pré-fabricadas de madeira, de 42 a 102,5 m², com preços a partir de R$ 77.900. Orçamento sem compromisso."
+  path="/casas-pre-fabricadas"
+  crumb="Casas pré-fabricadas"
+  kind="page"
+  image="/assets/images/blog/05-modelos-capa-1280.webp"
+>
+  <Fragment set:html={html} />
+</Conteudo>

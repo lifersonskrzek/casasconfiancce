@@ -51,6 +51,11 @@ coverage/
 uploads/
 backup/
 entregas/
-src/
 relatorio_parte1.png
 .thumbnail
+
+# Cache do Astro
+.astro/
+
+# Imagens originais geradas (usar as versões comprimidas em public/assets/images/blog)
+imagens-novas/

@@ -1,0 +1,14 @@
+---
+import Conteudo from '../layouts/Conteudo.astro';
+import html from '../content-html/casa-pre-fabricada-de-madeira-vale-a-pena.html?raw';
+---
+<Conteudo
+  title="Casa Pré-Fabricada de Madeira: Mitos e Verdades | Confiancce"
+  description="Casas pré-fabricadas de madeira ainda carregam preconceitos. Veja o que é mito, o que é verdade e o que realmente muda na qualidade, no prazo e no custo."
+  path="/casa-pre-fabricada-de-madeira-vale-a-pena"
+  crumb="Pré-fabricada: mitos e verdades"
+  kind="article"
+  image="/assets/images/blog/18-prefab-capa-1280.webp"
+>
+  <Fragment set:html={html} />
+</Conteudo>

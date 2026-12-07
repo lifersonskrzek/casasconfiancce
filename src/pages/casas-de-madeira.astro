@@ -1,0 +1,14 @@
+---
+import Conteudo from '../layouts/Conteudo.astro';
+import html from '../content-html/casas-de-madeira.html?raw';
+---
+<Conteudo
+  title="Casas de Madeira: Guia Completo | Confiancce"
+  description="Casas de madeira: tipos, vantagens, mitos, manutenção e como escolher a construtora certa. Um guia honesto para decidir com segurança."
+  path="/casas-de-madeira"
+  crumb="Casas de madeira"
+  kind="article"
+  image="/assets/images/blog/01-guia-capa-1280.webp"
+>
+  <Fragment set:html={html} />
+</Conteudo>

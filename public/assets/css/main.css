@@ -1,0 +1,178 @@
+/* Estilos globais do site (antes em blocos <style> espalhados pelo HTML).
+   A ordem de cascata foi preservada. */
+    html { scroll-behavior: smooth; }
+    section { width: 100%; box-sizing: border-box; }
+  
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Montserrat', sans-serif; color: #333; }
+a { color: #FF914D; text-decoration: none; }
+a:hover { color: #FF7F3F; }
+header nav a { color: #FFFFFF; }
+header nav a:hover { color: #FF914D !important; }
+footer a:hover { color: #FF914D !important; }
+header { display: flex; flex-direction: row; gap: 16px; padding: 16px 20px; background: #1B2E22; border-bottom: 1px solid rgba(45, 80, 22, 0.15); align-items: center; justify-content: space-between; position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 100; }
+header > div:first-child { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+header nav { display: none; }
+header > a { margin-left: auto; }
+header #menu-toggle { margin-left: 0; }
+#menu-toggle { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: none; border: none; cursor: pointer; padding: 0; margin-left: 16px; flex-shrink: 0; }
+#menu-toggle svg { width: 24px; height: 24px; stroke: #F2F2F2; stroke-width: 2.5; stroke-linecap: round; }
+#menu-panel { position: fixed; top: 0; right: 0; width: min(60vw, 300px); height: auto; background: #FFFFFF; transform: translateX(100%); transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); z-index: 999; display: flex; flex-direction: column; padding: 24px 20px; box-shadow: -4px 0 12px rgba(0,0,0,0.1); }
+#menu-panel.open { transform: translateX(0); }
+#menu-close { position: absolute; top: 12px; right: 12px; width: 32px; height: 32px; background: none; border: none; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center; }
+#menu-close svg { width: 24px; height: 24px; stroke: #333; stroke-width: 2.5; stroke-linecap: round; }
+#menu-nav { display: flex; flex-direction: column; gap: 16px; margin-top: 40px; align-items: flex-end; }
+#menu-nav a { color: #333; font-size: 14px; font-weight: 700; text-decoration: none; padding: 8px 0; text-align: right; }
+#menu-nav a:hover { color: #FF914D; }
+#menu-whatsapp { width: 100%; padding: 12px 16px; background: #FF914D; color: white; border: none; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: 'Montserrat', sans-serif; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; margin-top: 16px; }
+#menu-whatsapp:hover { background: #FF7F3F; }
+@media (min-width: 970px) {
+  header { gap: 40px; padding: 20px 48px; }
+  header > div:first-child { flex: 0 0 auto; }
+  header nav { display: flex !important; flex-direction: row; gap: 40px; align-items: center; flex: 1; justify-content: center; }
+  header button { margin-left: 0; }
+  #menu-toggle { display: none !important; }
+  #menu-panel { display: none !important; }
+  #whatsapp-header-btn { display: inline-flex !important; }
+}
+h1, h2, h3, h4, h5, h6, button, a { font-family: 'Work Sans', sans-serif; }
+    @media (min-width: 1280px) {
+      section#hero-desktop { display: flex !important; flex-direction: row !important; }
+    }
+  
+          @keyframes zoomAndFade {
+            0% { opacity: 0; transform: scale(1); }
+            10% { opacity: 1; transform: scale(1); }
+            85% { opacity: 1; transform: scale(1.4); }
+            95% { opacity: 0; transform: scale(1.4); }
+            100% { opacity: 0; transform: scale(1.4); }
+          }
+        
+    @media (min-width: 1280px) {
+      section#hero-mobile { display: none !important; }
+      section#hero-desktop { margin-top: 70px; }
+    }
+  
+      @media (max-width: 1279px) {
+        section#modelos > div { grid-template-columns: 1fr !important; }
+      }
+
+    
+    @media (min-width: 768px) {
+      section#modelos { padding: 80px 40px; }
+      section#modelos h2 { font-size: 40px; }
+      section#modelos > div { grid-template-columns: repeat(3, 1fr) !important; }
+    }
+  
+    @media (max-width: 767px) {
+      .steps { border-top: 1px solid rgba(255, 255, 255, 0.2); }
+    }
+    @media (min-width: 768px) {
+      section#como-funciona { padding: 120px 48px; }
+      .steps { grid-template-columns: repeat(2, 1fr) !important; gap: 0 !important; border-top: 1px solid rgba(255, 255, 255, 0.2); border-right: 1px solid rgba(255, 255, 255, 0.2); border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+      .step { border-left: 1px solid rgba(255, 255, 255, 0.2); border-bottom: 1px solid rgba(255, 255, 255, 0.2); border-top: none !important; padding: 40px 48px; }
+      .step:nth-child(1), .step:nth-child(2) { border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+      .step:nth-child(3), .step:nth-child(4) { border-bottom: none; }
+    }
+    @media (min-width: 1200px) {
+      section#como-funciona { padding: 120px 0; }
+      .wrap { padding: 0 48px; }
+      .steps { grid-template-columns: repeat(4, 1fr) !important; border: none; border-top: 1px solid rgba(255, 255, 255, 0.2); border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+      .step { padding: 40px 32px; border-right: 1px solid rgba(255, 255, 255, 0.2); border-top: none; border-bottom: none; border-left: none; }
+      .step:first-child { border-left: none; }
+      .step:last-child { border-right: none; }
+    }
+  
+      @media (max-width: 1279px) {
+        section#projetos > div { grid-template-columns: 1fr !important; }
+      }
+    
+    @media (min-width: 768px) {
+      section#projetos { padding: 60px 48px; }
+      section#projetos h2 { font-size: 48px; margin-bottom: 24px; }
+      section#projetos > div { grid-template-columns: repeat(3, 1fr) !important; }
+    }
+  
+    @media (max-width: 1279px) {
+      section#avaliacoes > div { grid-template-columns: 1fr !important; }
+    }
+  
+      @media (max-width: 1279px) {
+        section#dicas > div:last-of-type { grid-template-columns: 1fr !important; }
+      }
+    
+          @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+          }
+          #clear-rs, #clear-sc, #whatsapp-rs, #whatsapp-sc {
+            animation: fadeIn 0.3s ease-in;
+          }
+          @media (max-width: 768px) {
+            #input-container-rs, #input-container-sc {
+              flex-wrap: wrap;
+            }
+            #input-container-rs input, #input-container-sc input {
+              flex: 0 0 100%;
+              order: 1;
+            }
+            #clear-rs, #clear-sc {
+              flex: 0 0 calc(50% - 4px);
+              order: 2;
+            }
+            #whatsapp-rs, #whatsapp-sc {
+              flex: 0 0 calc(50% - 4px);
+              order: 3;
+            }
+          }
+        
+    @media (min-width: 768px) {
+      section#area-atuacao { padding: 60px 48px; }
+    }
+  
+    @media (min-width: 768px) {
+      footer { padding: 60px 48px; }
+    }
+
+/* Cabeçalho com o item Blog: evita aperto entre 970 e 1199 px */
+@media (min-width: 970px) and (max-width: 1199px) {
+  header { gap: 20px; padding: 20px 28px; }
+  header nav { gap: 20px; }
+  header nav a { font-size: 13px !important; }
+}
+
+/* Transição suave entre páginas (mesma referência do liferson.com.br: fade de 180 ms).
+   Usa a View Transition nativa entre páginas: Chrome, Edge e Safari 18.2+ fazem o fade;
+   no Firefox a troca continua instantânea, sem quebrar nada. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease-out;
+}
+
+::view-transition-old(root) {
+  animation-name: page-fade-out;
+}
+
+::view-transition-new(root) {
+  animation-name: page-fade-in;
+}
+
+@keyframes page-fade-out {
+  to { opacity: 0; }
+}
+
+@keyframes page-fade-in {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 1ms;
+  }
+}

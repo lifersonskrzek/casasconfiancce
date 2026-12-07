@@ -1,0 +1,57 @@
+<!-- MENU SANDUÍCHE -->
+<div id="menu-panel">
+  <button id="menu-close">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="18" y1="6" x2="6" y2="18"></line>
+      <line x1="6" y1="6" x2="18" y2="18"></line>
+    </svg>
+  </button>
+  <nav id="menu-nav">
+    <a href="/#modelos">Modelos de Casas</a>
+    <a href="/#como-funciona">Como funciona</a>
+    <a href="/#projetos">Projetos Entregues</a>
+    <a href="/#area-atuacao">Áreas de Atuação</a>
+    <a href="/blog">Blog</a>
+  </nav>
+  <a id="menu-whatsapp" href="https://wa.me/5551991457278?text=Olá%20pessoal%20da%20Confiancce%20Casas%20de%20Madeira%21%20Encontrei%20o%20site%20de%20vocês%20e%20gostaria%20de%20saber%20mais%20detalhes.%20Vamos%20conversar%3F" target="_blank">Falar no WhatsApp</a>
+</div>
+
+<script>
+// Menu sanduíche (mobile): abre, fecha e fecha ao clicar fora ou em um link.
+function initMobileMenu() {
+  const menuToggle = document.getElementById('menu-toggle');
+  const menuPanel = document.getElementById('menu-panel');
+  const menuClose = document.getElementById('menu-close');
+  const menuLinks = document.querySelectorAll('#menu-nav a');
+  
+  if (!menuToggle || !menuPanel) return;
+  
+  menuToggle.addEventListener('click', () => {
+    if (menuPanel.classList.contains('open')) {
+      menuPanel.classList.remove('open');
+    } else {
+      menuPanel.classList.add('open');
+    }
+  });
+  
+  menuClose.addEventListener('click', () => {
+    menuPanel.classList.remove('open');
+  });
+  
+  menuLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      menuPanel.classList.remove('open');
+    });
+  });
+  
+  document.addEventListener('click', (e) => {
+    if (!menuPanel.contains(e.target) && e.target !== menuToggle && !menuToggle.contains(e.target)) {
+      if (menuPanel.classList.contains('open')) {
+        menuPanel.classList.remove('open');
+      }
+    }
+  });
+}
+
+initMobileMenu();
+</script>

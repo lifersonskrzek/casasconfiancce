@@ -1,0 +1,14 @@
+---
+import Conteudo from '../layouts/Conteudo.astro';
+import html from '../content-html/casas-de-madeira-nobre.html?raw';
+---
+<Conteudo
+  title="Madeira Nobre para Casas: Tipos e Durabilidade | Confiancce"
+  description="Casas de madeira nobre: o que define uma madeira nobre ou de lei, as espécies mais usadas, durabilidade, custo, manutenção e o que perguntar sobre a origem."
+  path="/casas-de-madeira-nobre"
+  crumb="Madeira nobre"
+  kind="article"
+  image="/assets/images/blog/11-nobre-capa-1280.webp"
+>
+  <Fragment set:html={html} />
+</Conteudo>

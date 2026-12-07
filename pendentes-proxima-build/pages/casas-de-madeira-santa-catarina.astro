@@ -1,0 +1,14 @@
+---
+import Conteudo from '../layouts/Conteudo.astro';
+import html from '../content-html/casas-de-madeira-santa-catarina.html?raw';
+---
+<Conteudo
+  title="Casas de Madeira em Santa Catarina | Confiancce"
+  description="Casas de madeira em Santa Catarina: já construímos em 14 cidades do estado, com modelos a partir de R$ 77.900 e obra em média de 60 dias. Peça orçamento."
+  path="/casas-de-madeira-santa-catarina"
+  crumb="Casas de madeira em SC"
+  kind="page"
+  image="/assets/images/blog/08-sc-capa-1280.webp"
+>
+  <Fragment set:html={html} />
+</Conteudo>

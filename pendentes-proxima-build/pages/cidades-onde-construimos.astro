@@ -1,0 +1,14 @@
+---
+import Conteudo from '../layouts/Conteudo.astro';
+import html from '../content-html/cidades-onde-construimos.html?raw';
+---
+<Conteudo
+  title="Cidades Onde Já Construímos Casas de Madeira | Confiancce"
+  description="Veja as 41 cidades do RS e de SC onde a Confiancce já construiu casas de madeira, e peça um orçamento para a sua cidade."
+  path="/cidades-onde-construimos"
+  crumb="Cidades onde construímos"
+  kind="page"
+  image="/assets/images/blog/17-cidades-capa-1280.webp"
+>
+  <Fragment set:html={html} />
+</Conteudo>

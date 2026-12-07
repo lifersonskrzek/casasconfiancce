@@ -1,0 +1,50 @@
+---
+const artigos = [
+  { href: '/casas-de-madeira', img: '01-guia-capa', tag: 'Guia', titulo: 'Guia Completo: Casas de Madeira', texto: 'Tipos, mitos, madeira ou alvenaria, passo a passo da obra e como escolher a construtora.', alt: 'Casa de madeira nobre com varanda e telhado de duas águas' },
+  { href: '/precos-de-casas-de-madeira', img: '15-precos-capa', tag: 'Preços', titulo: 'Tabela de Preços: Casas de Madeira 2026', texto: 'Os 10 modelos com preço de partida, valor por m² e o que pesa no orçamento.', alt: 'Casa compacta de madeira nobre com varanda pequena' },
+  { href: '/casas-de-madeira-nobre', img: '11-nobre-capa', tag: 'Madeira', titulo: 'Madeira Nobre para Casas', texto: 'Grápia, jatobá, jutaí e faveiro: como se comportam e quanto duram.', alt: 'Detalhe dos veios de uma parede em madeira nobre' },
+  { href: '/casa-pre-fabricada-de-madeira-vale-a-pena', img: '18-prefab-capa', tag: 'Mitos e verdades', titulo: 'Pré-Fabricada de Madeira: Mitos e Verdades', texto: 'As ideias que afastam as pessoas da casa pré-fabricada e o que acontece de fato.', alt: 'Peças de madeira nobre organizadas em um galpão' },
+];
+---
+<!-- BLOG -->
+<section id="blog" style="padding: 60px 20px; background: #F2F2F2;">
+  <div style="text-align: center; margin-bottom: 36px;">
+    <h2 style="font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 700; color: #1B2E22; margin: 0 0 8px;">Do nosso blog</h2>
+    <p style="font-size: 14px; color: #555; margin: 0;">Guias e respostas diretas para quem está pensando em construir uma casa de madeira.</p>
+  </div>
+  <div class="blog-grid">
+    {artigos.map((a) => (
+      <a href={a.href} class="blog-card">
+        <img loading="lazy" decoding="async" src={`/assets/images/blog/${a.img}-640.webp`} width="640" height="360" alt={a.alt} />
+        <div class="blog-card-body">
+          <span class="blog-tag">{a.tag}</span>
+          <h3>{a.titulo}</h3>
+          <p>{a.texto}</p>
+          <span class="blog-more">Ler artigo →</span>
+        </div>
+      </a>
+    ))}
+  </div>
+  <div style="text-align: center; margin-top: 28px;">
+    <a href="/blog" style="display: inline-block; padding: 12px 28px; background: #FF914D; color: white; border-radius: 6px; font-weight: 700; font-size: 14px; text-decoration: none;">Ver todos os artigos</a>
+  </div>
+</section>
+
+<style>
+  .blog-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1200px; margin: 0 auto; }
+  .blog-card { display: flex; flex-direction: column; background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(69, 67, 77, 0.15); text-decoration: none; transition: transform .2s, box-shadow .2s; }
+  .blog-card:hover { transform: translateY(-3px); box-shadow: 0 10px 22px rgba(69, 67, 77, 0.2); }
+  .blog-card img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .blog-card-body { padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .blog-tag { align-self: flex-start; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: #b5541a; background: #fff4ec; border: 1px solid #ffd9bf; border-radius: 999px; padding: 3px 10px; }
+  .blog-card h3 { font-size: 16px; font-weight: 700; color: #1B2E22; margin: 0; line-height: 1.3; }
+  .blog-card p { font-size: 13px; color: #555; line-height: 1.55; margin: 0; }
+  .blog-more { margin-top: auto; font-size: 13px; font-weight: 700; color: #057EE6; }
+  .blog-pages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 1200px; margin: 40px auto 0; }
+  .blog-pages a { display: flex; flex-direction: column; gap: 4px; background: #24402F; border-radius: 10px; padding: 18px 20px; text-decoration: none; transition: background .2s; }
+  .blog-pages a:hover { background: #1B2E22; color: inherit; }
+  .blog-pages strong { color: #fff; font-size: 15px; }
+  .blog-pages span { color: #C9CFC5; font-size: 13px; }
+  @media (max-width: 1100px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 640px) { .blog-grid, .blog-pages { grid-template-columns: 1fr; } }
+</style>

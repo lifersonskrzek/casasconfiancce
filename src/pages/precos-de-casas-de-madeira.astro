@@ -1,0 +1,14 @@
+---
+import Conteudo from '../layouts/Conteudo.astro';
+import html from '../content-html/precos-de-casas-de-madeira.html?raw';
+---
+<Conteudo
+  title="Preços de Casas de Madeira 2026: Tabela por Modelo | Confiancce"
+  description="Preços de casas de madeira em 2026: tabela com 10 modelos de 42 a 102,5 m², valor por m², o que pesa no orçamento e como economizar sem perder qualidade."
+  path="/precos-de-casas-de-madeira"
+  crumb="Preços de casas de madeira"
+  kind="article"
+  image="/assets/images/blog/15-precos-capa-1280.webp"
+>
+  <Fragment set:html={html} />
+</Conteudo>
