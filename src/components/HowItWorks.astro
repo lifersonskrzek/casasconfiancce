@@ -5,26 +5,56 @@
       <h2 class="titulo-secao" style="font-family: 'Montserrat', sans-serif; color: #FFFFFF; margin-bottom: 8px; font-weight: 700;">Do orçamento à chave na mão</h2>
       <p style="font-size: 16px; line-height: 1.6; color: #C9CFC5; margin: 0;">Um processo direto, pensado para tirar o peso da sua obra das suas costas.</p>
     </div>
-  <div class="steps" style="display: grid; grid-template-columns: 1fr; gap: 0; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-    <div class="step" style="padding: 40px 20px; display: flex; flex-direction: column; gap: 16px;">
-      <span class="step-num" style="width: 40px; height: 40px; background: #FF914D; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">01</span>
-      <h3 style="font-family: 'Montserrat', sans-serif; font-size: 24px; color: #FFFFFF; margin: 0; font-weight: 700;">Orçamento e projeto</h3>
-      <p style="font-size: 14px; color: #C9CFC5; line-height: 1.6; margin: 0;">Você escolhe o modelo ou traz sua planta, e ajustamos ao seu terreno e orçamento — sem compromisso.</p>
+  <style>
+    .processo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+    .processo-card { display: flex; flex-direction: column; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; overflow: hidden; transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease; }
+    .processo-card:hover { transform: translateY(-6px); background: #FFFFFF; border-color: #FF914D; }
+    .processo-card:hover .processo-titulo { color: #24402F !important; }
+    .processo-card:hover .processo-texto { color: #45434D !important; }
+    .processo-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+    .processo-card .processo-corpo { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+    .processo-card .processo-texto { margin: 0 0 16px !important; }
+    .processo-btn { margin-top: auto; }
+    .processo-card .processo-num { width: 40px; height: 40px; background: #FF914D; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; margin-bottom: 12px; transition: transform 0.3s ease; }
+    .processo-card:hover .processo-num { transform: rotate(-8deg) scale(1.1); }
+    .processo-btn { transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease; }
+  </style>
+  <div class="processo-grid" style="margin-top: 8px;">
+    <div class="processo-card">
+      <img loading="lazy" decoding="async" alt="Orçamento e projeto" src="./assets/images/processo/processo-01-orcamento-projeto.webp" width="1200" height="896">
+      <div class="processo-corpo">
+        <span class="processo-num">01</span>
+        <h3 class="processo-titulo" style="font-family: 'Montserrat', sans-serif; font-size: 20px; color: #FFFFFF; margin: 0 0 6px; font-weight: 700;">Orçamento e projeto</h3>
+        <p class="processo-texto" style="font-size: 14px; color: #C9CFC5; line-height: 1.6; margin: 0;">Você escolhe o modelo ou traz a sua planta, e ajustamos ao seu terreno e orçamento, sem compromisso.</p>
+        <a class="processo-btn" href="/precos-de-casas-de-madeira" style="height: 44px; padding: 10px 20px; border: none; border-radius: 4px; font-size: 14px; font-weight: 700; font-family: 'Montserrat', sans-serif; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; background: #FF914D; color: #1B2E22; box-shadow: 0 2px 8px rgba(255, 145, 77, 0.3); width: 100%;">Saiba mais</a>
+      </div>
     </div>
-    <div class="step" style="padding: 40px 20px; display: flex; flex-direction: column; gap: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-      <span class="step-num" style="width: 40px; height: 40px; background: #FF914D; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">02</span>
-      <h3 style="font-family: 'Montserrat', sans-serif; font-size: 24px; color: #FFFFFF; margin: 0; font-weight: 700;">Fabricação sob medida</h3>
-      <p style="font-size: 14px; color: #C9CFC5; line-height: 1.6; margin: 0;">As peças são produzidas previamente, em madeira nobre, e a montagem é feita por equipe própria.</p>
+    <div class="processo-card">
+      <img loading="lazy" decoding="async" alt="Fabricação sob medida" src="./assets/images/processo/processo-02-fabricacao-sob-medida.webp" width="1200" height="896">
+      <div class="processo-corpo">
+        <span class="processo-num">02</span>
+        <h3 class="processo-titulo" style="font-family: 'Montserrat', sans-serif; font-size: 20px; color: #FFFFFF; margin: 0 0 6px; font-weight: 700;">Fabricação sob medida</h3>
+        <p class="processo-texto" style="font-size: 14px; color: #C9CFC5; line-height: 1.6; margin: 0;">As peças são produzidas antes, em madeira nobre, e a montagem é feita por toda nossa própria equipe.</p>
+        <a class="processo-btn" href="/casas-de-madeira-nobre" style="height: 44px; padding: 10px 20px; border: none; border-radius: 4px; font-size: 14px; font-weight: 700; font-family: 'Montserrat', sans-serif; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; background: #FF914D; color: #1B2E22; box-shadow: 0 2px 8px rgba(255, 145, 77, 0.3); width: 100%;">Saiba mais</a>
+      </div>
     </div>
-    <div class="step" style="padding: 40px 20px; display: flex; flex-direction: column; gap: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-      <span class="step-num" style="width: 40px; height: 40px; background: #FF914D; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">03</span>
-      <h3 style="font-family: 'Montserrat', sans-serif; font-size: 24px; color: #FFFFFF; margin: 0; font-weight: 700;">Transporte e montagem</h3>
-      <p style="font-size: 14px; color: #C9CFC5; line-height: 1.6; margin: 0;">Equipe própria monta a casa no seu terreno, em qualquer cidade do RS ou SC.</p>
+    <div class="processo-card">
+      <img loading="lazy" decoding="async" alt="Transporte e montagem" src="./assets/images/processo/processo-03-transporte-montagem.webp" width="1200" height="896">
+      <div class="processo-corpo">
+        <span class="processo-num">03</span>
+        <h3 class="processo-titulo" style="font-family: 'Montserrat', sans-serif; font-size: 20px; color: #FFFFFF; margin: 0 0 6px; font-weight: 700;">Transporte e montagem</h3>
+        <p class="processo-texto" style="font-size: 14px; color: #C9CFC5; line-height: 1.6; margin: 0;">Equipe própria monta a casa no seu terreno, em qualquer cidade do RS ou de SC, da fundação ao forro.</p>
+        <a class="processo-btn" href="/casas-de-madeira" style="height: 44px; padding: 10px 20px; border: none; border-radius: 4px; font-size: 14px; font-weight: 700; font-family: 'Montserrat', sans-serif; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; background: #FF914D; color: #1B2E22; box-shadow: 0 2px 8px rgba(255, 145, 77, 0.3); width: 100%;">Saiba mais</a>
+      </div>
     </div>
-    <div class="step" style="padding: 40px 20px; display: flex; flex-direction: column; gap: 16px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
-      <span class="step-num" style="width: 40px; height: 40px; background: #FF914D; color: #FFFFFF; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0;">04</span>
-      <h3 style="font-family: 'Montserrat', sans-serif; font-size: 24px; color: #FFFFFF; margin: 0; font-weight: 700;">Entrega e pós-venda</h3>
-      <p style="font-size: 14px; color: #C9CFC5; line-height: 1.6; margin: 0;">Acabamento final e acompanhamento pós-entrega, para sua família se sentir em casa desde o primeiro dia.</p>
+    <div class="processo-card">
+      <img loading="lazy" decoding="async" alt="Entrega e pós-venda" src="./assets/images/processo/processo-04-entrega-pos-venda.webp" width="1200" height="896">
+      <div class="processo-corpo">
+        <span class="processo-num">04</span>
+        <h3 class="processo-titulo" style="font-family: 'Montserrat', sans-serif; font-size: 20px; color: #FFFFFF; margin: 0 0 6px; font-weight: 700;">Entrega e pós-venda</h3>
+        <p class="processo-texto" style="font-size: 14px; color: #C9CFC5; line-height: 1.6; margin: 0;">Acabamento final e acompanhamento após a entrega, para sua família se sentir em casa desde o dia um.</p>
+        <a class="processo-btn" href="/casa-pre-fabricada-de-madeira-vale-a-pena" style="height: 44px; padding: 10px 20px; border: none; border-radius: 4px; font-size: 14px; font-weight: 700; font-family: 'Montserrat', sans-serif; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; background: #FF914D; color: #1B2E22; box-shadow: 0 2px 8px rgba(255, 145, 77, 0.3); width: 100%;">Saiba mais</a>
+      </div>
     </div>
   </div>
   

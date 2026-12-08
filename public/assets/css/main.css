@@ -284,3 +284,6 @@ button[style*="background: #FF914D"]:hover,
   color: #FFFFFF !important;
   box-shadow: 0 0 0 2px rgba(255, 145, 77, 0.35) !important;
 }
+
+/* Card sobreposto aberto: trava o scroll da página, sem bloquear o hover. Removido ao fechar. */
+html.overlay-aberto, html.overlay-aberto body { overflow: hidden; }
