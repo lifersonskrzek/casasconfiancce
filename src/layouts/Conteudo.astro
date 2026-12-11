@@ -12,8 +12,9 @@ interface Props {
   crumb: string;
   kind?: 'article' | 'page' | 'blog';
   image?: string;
+  noindex?: boolean;
 }
-const { title, description, path, crumb, kind = 'page', image = '/assets/og/home.jpg' } = Astro.props;
+const { title, description, path, crumb, kind = 'page', image = '/assets/og/home.jpg', noindex = false } = Astro.props;
 const site = 'https://casasconfiancce.com.br';
 const url = site + path;
 const breadcrumb = {
@@ -43,7 +44,7 @@ const webpage = {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content={description}>
-<link rel="canonical" href={url}>
+{noindex ? <meta name="robots" content="noindex"> : <link rel="canonical" href={url}>}
 <link rel="icon" type="image/x-icon" href="/favicon.ico">
 <link rel="apple-touch-icon" href="/assets/images/brand/logo-confiancce-vazado-full.png">
 <meta property="og:site_name" content="Confiancce Casas de Madeira">
@@ -64,8 +65,7 @@ const webpage = {
 <meta name="twitter:image" content={site + image}>
 <meta name="twitter:image:alt" content={title}>
 <meta name="google-site-verification" content="z1i0KTrDCyUppyxUA7mnSRyVrcr1W4CZo-dFsgpQOaU" />
-<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/fonts.css">
 <link rel="stylesheet" href="/assets/css/main.css">
 <link rel="stylesheet" href="/assets/css/conteudo.css">
 <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-5ZQ6SJ0545"></script>

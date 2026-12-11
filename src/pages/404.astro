@@ -1,0 +1,36 @@
+---
+import Conteudo from '../layouts/Conteudo.astro';
+const links = [
+  { href: '/#modelos', titulo: 'Modelos de casas', texto: 'Os 10 modelos em madeira nobre, com metragem e preço de partida.' },
+  { href: '/precos-de-casas-de-madeira', titulo: 'Preços de casas de madeira', texto: 'Tabela por modelo e o que pesa no orçamento.' },
+  { href: '/blog', titulo: 'Blog da Confiancce', texto: 'Guias sobre madeira nobre, mitos da pré-fabricada e como escolher.' },
+  { href: '/#area-atuacao', titulo: 'Onde atendemos', texto: 'Cidades do Rio Grande do Sul e de Santa Catarina.' },
+];
+---
+<Conteudo
+  title="Página não encontrada | Confiancce"
+  description="Esta página não existe ou mudou de endereço. Veja os modelos de casas de madeira, os preços e o blog da Confiancce."
+  path="/404"
+  crumb="Página não encontrada"
+  kind="page"
+  noindex
+>
+  <div class="hero blog-hero"><div class="wrap">
+    <nav class="crumb" aria-label="Você está em"><a href="/">Início</a> <span>›</span> <span>Página não encontrada</span></nav>
+    <h1>Essa página não existe</h1>
+    <p>O endereço pode ter mudado ou ter sido digitado errado. Veja abaixo por onde continuar.</p>
+  </div></div>
+  <div class="bwrap">
+    <div class="narrow">
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href}><strong>{l.titulo}</strong></a> — {l.texto}</li>
+        ))}
+      </ul>
+    </div>
+    <section class="cta bcta">
+      <h2>Quer falar direto com a gente?</h2>
+      <div class="btns"><a class="btn" href="/bot-orcamento.html">Solicitar orçamento</a><a class="btn btn-wa" href="https://wa.me/5551991457278?text=Oi%21%20Vim%20pelo%20site%20da%20Confiancce%20e%20quero%20conversar%20sobre%20uma%20casa%20de%20madeira.">Falar no WhatsApp</a></div>
+    </section>
+  </div>
+</Conteudo>
