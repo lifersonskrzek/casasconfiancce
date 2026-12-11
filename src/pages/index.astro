@@ -30,7 +30,14 @@ import BotModal from '../components/BotModal.astro';
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  gtag('config', 'G-5ZQ6SJ0545');
+  var gaInterno = false;
+  try {
+    var gaTeste = new URLSearchParams(location.search).get('teste');
+    if (gaTeste === '1') localStorage.setItem('ga_interno', '1');
+    if (gaTeste === '0') localStorage.removeItem('ga_interno');
+    gaInterno = localStorage.getItem('ga_interno') === '1';
+  } catch (err) {}
+  gtag('config', 'G-5ZQ6SJ0545', gaInterno ? { traffic_type: 'internal' } : {});
 </script>
 <script is:inline>
   document.addEventListener('click', function (e) {

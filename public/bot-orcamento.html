@@ -403,7 +403,14 @@
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
-      gtag('config', 'G-5ZQ6SJ0545');
+      var gaInterno = false;
+      try {
+        var gaTeste = new URLSearchParams(location.search).get('teste');
+        if (gaTeste === '1') localStorage.setItem('ga_interno', '1');
+        if (gaTeste === '0') localStorage.removeItem('ga_interno');
+        gaInterno = localStorage.getItem('ga_interno') === '1';
+      } catch (err) {}
+      gtag('config', 'G-5ZQ6SJ0545', gaInterno ? { traffic_type: 'internal' } : {});
       (function () {
         var iniciou = false;
         document.addEventListener('click', function (e) {
@@ -415,8 +422,6 @@
             if (!iniciou && oc.indexOf('selecionarTerreno(') !== -1) {
               iniciou = true;
               gtag('event', 'orcamento_inicio', { modelo: modelo });
-            } else if (oc.indexOf('enviarWhatsApp(') !== -1) {
-              gtag('event', 'orcamento_concluido', { modelo: modelo, transport_type: 'beacon' });
             }
           } catch (err) {}
         }, true);
@@ -1140,6 +1145,19 @@
       }
 
       function enviarWhatsApp() {
+        // Conta o pedido e grava na planilha uma vez só, mesmo com clique duplo.
+        const primeiroEnvio = !window.__leadEnviado;
+        window.__leadEnviado = true;
+        if (primeiroEnvio) {
+          try {
+            if (typeof gtag === 'function') {
+              const modeloLead = dados.modelo || new URLSearchParams(location.search).get('modelo') || '';
+              const paramsLead = { modelo: modeloLead, estado: dados.estado || '', transport_type: 'beacon' };
+              gtag('event', 'orcamento_concluido', paramsLead);
+              gtag('event', 'generate_lead', paramsLead);
+            }
+          } catch (err) {}
+        }
         const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxTP1jgnKHSDAqpXqpH59DcIXdIIqwuHp6bVg8ImUVgLMJ2G0u8fniM5qawIhRg0tCa/exec";
 
         // Enviar para Google Sheets
@@ -1162,7 +1180,7 @@
           pagina: window.location.origin
         };
 
-        fetch(APPS_SCRIPT_URL, {
+        if (primeiroEnvio) fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           body: JSON.stringify(payload),
           mode: 'no-cors'
